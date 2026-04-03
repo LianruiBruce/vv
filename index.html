@@ -6,20 +6,15 @@
     <title>Xiaowei Yin — Where Math Meets AI</title>
     <meta name="description" content="Xiaowei Yin's personal academic page — CS PhD at UNC, AI Safety & Learning Theory researcher.">
 
-    <!-- Preconnect to external origins for faster resource fetching -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-    <!-- Fonts with display=swap to prevent FOIT (Flash of Invisible Text) -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Critical CSS loaded normally, KaTeX CSS deferred via preload -->
     <link rel="stylesheet" href="style.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"></noscript>
-
-    <!-- KaTeX JS deferred -->
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 </head>
 <body>
@@ -38,6 +33,15 @@
     <!-- ====== Background Canvas ====== -->
     <canvas id="bg-canvas"></canvas>
 
+    <!-- ====== Click FX Overlay Canvas ====== -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- ====== Konami Code Easter Egg Overlay ====== -->
+    <div id="konami-overlay" class="konami-hidden">
+        <canvas id="matrix-canvas"></canvas>
+        <div class="konami-text">MATH MODE ACTIVATED</div>
+    </div>
+
     <!-- ====== Navigation ====== -->
     <nav id="navbar">
         <div class="nav-logo">X.Y.</div>
@@ -47,6 +51,7 @@
             <a href="#research">Research</a>
             <a href="#playground">Playground</a>
         </div>
+        <div class="nav-secret-hint" id="secret-hint" title="Try the Konami Code!">?</div>
     </nav>
 
     <!-- ====== Hero Section ====== -->
@@ -179,6 +184,23 @@
                 </div>
             </div>
 
+            <!-- Gravity Playground -->
+            <div class="playground-box playground-wide reveal">
+                <div class="gravity-header">
+                    <div>
+                        <h3>🪐 Gravity Playground</h3>
+                        <p class="pg-desc">Click to place gravity wells. Watch particles dance in orbit around them.</p>
+                    </div>
+                    <button id="gravity-reset" class="btn-glow btn-small">Reset</button>
+                </div>
+                <canvas id="gravity-canvas"></canvas>
+                <div class="gravity-stats">
+                    <span>Wells: <strong id="well-count">0</strong></span>
+                    <span>Particles: <strong id="particle-count">0</strong></span>
+                    <span class="gravity-hint">💡 Click canvas to add gravity wells</span>
+                </div>
+            </div>
+
             <!-- Math Facts Ticker -->
             <div class="ticker-wrap reveal delay-2">
                 <div class="ticker">
@@ -188,6 +210,17 @@
         </div>
     </section>
 
+    <!-- ====== Fun Stats Bar ====== -->
+    <div id="fun-stats" class="fun-stats">
+        <span>Clicks: <strong id="stat-clicks">0</strong></span>
+        <span>|</span>
+        <span>Theorems seen: <strong id="stat-theorems">0</strong></span>
+        <span>|</span>
+        <span>Gravity wells: <strong id="stat-wells">0</strong></span>
+        <span>|</span>
+        <span>🥚 Secrets: <strong id="stat-secrets">0</strong>/1</span>
+    </div>
+
     <!-- ====== Footer ====== -->
     <footer id="footer">
         <div class="footer-equation" id="footer-equation"></div>
@@ -195,6 +228,7 @@
             Crafted with <span class="heart">∎</span> by Xiaowei Yin &nbsp;·&nbsp; © 2026
         </p>
         <p class="footer-sub">Powered by Mathematics, a sprinkle of AI, and a lot of caffeine.</p>
+        <p class="footer-hint">Psst... try ↑↑↓↓←→←→BA</p>
     </footer>
 
     <script src="script.js"></script>
