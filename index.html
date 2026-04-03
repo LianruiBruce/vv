@@ -1,53 +1,191 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xiaowei Yin | The Math & AI Realm</title>
+    <title>Xiaowei Yin — Where Math Meets AI</title>
+    <meta name="description" content="Xiaowei Yin's personal academic page — CS PhD at UNC, AI Safety & Learning Theory researcher.">
     <link rel="stylesheet" href="style.css">
-    <!-- 引入极客风和数学感的字体 -->
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 </head>
 <body>
-    <!-- 动态数学公式背景 -->
-    <canvas id="math-canvas"></canvas>
-    
-    <div class="container">
-        <header class="glass-panel">
-            <h1 class="glitch" data-text="Xiaowei Yin">Xiaowei Yin</h1>
-            <p class="subtitle">Find your calling :)</p>
-            <div class="tags">
-                <span>📍 UNC / Beijing</span>
-                <span>🎓 CS PhD Student</span>
-                <span>📊 Statistics</span>
-            </div>
-        </header>
 
-        <section class="glass-panel">
-            <h2><span class="icon">👋</span> About Me</h2>
-            <p>Hi there! I am <strong>Xiaowei Yin</strong>, a first-year PhD student in Computer Science at UNC, supervised by Prof. Zhun Deng. Previously, I completed my undergraduate study at the School of Statistics, Renmin University of China (RUC), majoring in Statistics.</p>
-        </section>
-
-        <section class="glass-panel">
-            <h2><span class="icon">🔬</span> Research Universe</h2>
-            <p class="intro-text">My research interests lie at the intersection of <strong>AI and statistics</strong>. It’s both fun and painful to work between theory and empirics, but I’m sure this path will pay off — combining them usually leads to more insightful and creative ideas.</p>
-            
-            <div class="research-cards">
-                <div class="card">
-                    <h3>🛡️ AI Safety</h3>
-                    <p>I am interested in the broad AI safety topic, with a particular interest in using statistical methods to enhance LLM reasoning, making it more calibrated and reliable. I hope to develop frameworks that combine theoretical rigor with practical efficiency in enhancing AI safety.</p>
-                </div>
-                <div class="card">
-                    <h3>📐 Learning Theory</h3>
-                    <p>I find it interesting that learning theory can characterize the process of "learning" by leveraging concentration inequalities and several measures of complexity, including <em>Rademacher Complexity</em>, <em>VC dimension</em>, and <em>Covering Numbers</em>. Bridging them together is a satisfying intellectual pursuit! 😄</p>
-                </div>
-            </div>
-        </section>
-
-        <footer class="glass-panel">
-            <p>© 2026 Xiaowei Yin. Powered by Math, AI & A Little Bit of Magic.</p>
-        </footer>
+    <!-- ====== Loading Screen ====== -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-formula" id="loader-formula"></div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
     </div>
+
+    <!-- ====== Cursor Glow ====== -->
+    <div id="cursor-glow"></div>
+
+    <!-- ====== Background Canvas ====== -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ====== Navigation ====== -->
+    <nav id="navbar">
+        <div class="nav-logo">X.Y.</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#playground">Playground</a>
+        </div>
+    </nav>
+
+    <!-- ====== Hero Section ====== -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-greeting anim-fade-up">Hello, world. I am</p>
+            <h1 class="hero-name anim-fade-up delay-1">Xiaowei Yin</h1>
+            <div class="hero-tagline anim-fade-up delay-2">
+                <span class="typed-text" id="typed-text"></span><span class="typed-cursor">|</span>
+            </div>
+            <div class="hero-badges anim-fade-up delay-3">
+                <span class="badge"><i>📍</i> UNC Chapel Hill</span>
+                <span class="badge"><i>🎓</i> CS PhD Student</span>
+                <span class="badge"><i>📊</i> Statistics × AI</span>
+            </div>
+            <a href="#about" class="hero-scroll-hint anim-fade-up delay-4">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow"></div>
+            </a>
+        </div>
+        <div class="hero-equation anim-fade-up delay-3" id="hero-equation"></div>
+    </section>
+
+    <!-- ====== About Section ====== -->
+    <section id="about">
+        <div class="section-inner">
+            <h2 class="section-title reveal">
+                <span class="title-number">01.</span> About Me
+            </h2>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>Hi there! I am <strong>Xiaowei Yin</strong>, a first-year PhD student in Computer Science at <strong>UNC Chapel Hill</strong>, supervised by <strong>Prof. Zhun Deng</strong>.</p>
+                    <p>Previously, I completed my undergraduate study at the <strong>School of Statistics, Renmin University of China (RUC)</strong>, majoring in Statistics.</p>
+                    <p>My research interests lie at the intersection of <em>AI and statistics</em>. It's both fun and painful to work between theory and empirics, but I'm sure this path will pay off — combining them usually leads to more insightful and creative ideas.</p>
+                </div>
+                <div class="about-card-stack reveal delay-1">
+                    <div class="stat-card">
+                        <div class="stat-icon">∫</div>
+                        <div class="stat-label">Undergrad</div>
+                        <div class="stat-value">RUC · Statistics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">∇</div>
+                        <div class="stat-label">PhD</div>
+                        <div class="stat-value">UNC · Computer Science</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">θ</div>
+                        <div class="stat-label">Advisor</div>
+                        <div class="stat-value">Prof. Zhun Deng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Research Section ====== -->
+    <section id="research">
+        <div class="section-inner">
+            <h2 class="section-title reveal">
+                <span class="title-number">02.</span> Research Universe
+            </h2>
+            <p class="section-subtitle reveal">Where theory meets practice, and rigor meets creativity.</p>
+
+            <div class="research-grid">
+                <div class="research-card tilt-card reveal">
+                    <div class="rc-glow"></div>
+                    <div class="rc-icon">🛡️</div>
+                    <h3>AI Safety</h3>
+                    <p>Using statistical methods to enhance LLM reasoning — making it more calibrated and reliable. Developing frameworks that combine theoretical rigor with practical efficiency.</p>
+                    <div class="rc-formula" data-formula="P(\text{safe} | \theta) \geq 1 - \delta"></div>
+                </div>
+
+                <div class="research-card tilt-card reveal delay-1">
+                    <div class="rc-glow"></div>
+                    <div class="rc-icon">📐</div>
+                    <h3>Learning Theory</h3>
+                    <p>Characterizing "learning" via concentration inequalities, Rademacher Complexity, VC dimension, and Covering Numbers. Bridging them together is a satisfying intellectual pursuit!</p>
+                    <div class="rc-formula" data-formula="\hat{\mathcal{R}}_n(\mathcal{F}) = \mathbb{E}_\sigma \left[\sup_{f \in \mathcal{F}} \frac{1}{n}\sum_{i=1}^n \sigma_i f(x_i)\right]"></div>
+                </div>
+
+                <div class="research-card tilt-card reveal delay-2">
+                    <div class="rc-glow"></div>
+                    <div class="rc-icon">🧠</div>
+                    <h3>Deep Learning Theory</h3>
+                    <p>Understanding the theoretical foundations of deep neural networks — generalization bounds, optimization landscapes, and the unreasonable effectiveness of overparameterization.</p>
+                    <div class="rc-formula" data-formula="\mathcal{L}(\theta) = \mathbb{E}_{(x,y)\sim\mathcal{D}}\left[\ell(f_\theta(x), y)\right]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Math Playground Section ====== -->
+    <section id="playground">
+        <div class="section-inner">
+            <h2 class="section-title reveal">
+                <span class="title-number">03.</span> Math Playground
+            </h2>
+            <p class="section-subtitle reveal">Interact, explore, and have fun with mathematics.</p>
+
+            <div class="playground-grid">
+                <!-- Interactive Gaussian -->
+                <div class="playground-box reveal">
+                    <h3>Interactive Gaussian Distribution</h3>
+                    <p class="pg-desc">Drag the sliders to reshape the bell curve in real time.</p>
+                    <canvas id="gaussian-canvas"></canvas>
+                    <div class="slider-group">
+                        <label>μ = <span id="mu-val">0</span></label>
+                        <input type="range" id="mu-slider" min="-4" max="4" step="0.1" value="0">
+                    </div>
+                    <div class="slider-group">
+                        <label>σ = <span id="sigma-val">1.0</span></label>
+                        <input type="range" id="sigma-slider" min="0.3" max="3" step="0.1" value="1">
+                    </div>
+                    <div class="gaussian-formula" id="gaussian-formula"></div>
+                </div>
+
+                <!-- Theorem of the Moment -->
+                <div class="playground-box reveal delay-1">
+                    <h3>Theorem of the Moment</h3>
+                    <p class="pg-desc">Discover a beautiful theorem every time you click.</p>
+                    <div id="theorem-display" class="theorem-display">
+                        <div class="theorem-name" id="theorem-name"></div>
+                        <div class="theorem-formula" id="theorem-formula"></div>
+                        <div class="theorem-desc" id="theorem-desc"></div>
+                    </div>
+                    <button id="theorem-btn" class="btn-glow">
+                        <span>✨ Next Theorem</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Math Facts Ticker -->
+            <div class="ticker-wrap reveal delay-2">
+                <div class="ticker">
+                    <div class="ticker-content" id="ticker-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer id="footer">
+        <div class="footer-equation" id="footer-equation"></div>
+        <p class="footer-text">
+            Crafted with <span class="heart">∎</span> by Xiaowei Yin &nbsp;·&nbsp; © 2026
+        </p>
+        <p class="footer-sub">Powered by Mathematics, a sprinkle of AI, and a lot of caffeine.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
