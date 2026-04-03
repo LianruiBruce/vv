@@ -119,19 +119,20 @@ body {
 }
 
 /* ============================================
-   CURSOR GLOW
+   CURSOR GLOW — uses transform instead of left/top to stay on compositor thread
    ============================================ */
 #cursor-glow {
     position: fixed;
+    top: 0;
+    left: 0;
     width: 600px;
     height: 600px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(123, 104, 238, 0.08) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
-    transform: translate(-50%, -50%);
-    transition: left 0.15s ease-out, top 0.15s ease-out;
-    will-change: left, top;
+    will-change: transform;
+    contain: strict;
 }
 
 /* ============================================
@@ -143,6 +144,7 @@ body {
     z-index: -1;
     width: 100vw;
     height: 100vh;
+    contain: strict;
 }
 
 /* ============================================
@@ -272,7 +274,6 @@ body {
     border-radius: 100px;
     font-size: 0.85rem;
     color: var(--text-secondary);
-    backdrop-filter: blur(10px);
     transition: var(--transition);
 }
 .badge:hover {
@@ -322,6 +323,7 @@ body {
 section {
     padding: 120px 0;
     position: relative;
+    contain: layout style;
 }
 .section-inner {
     max-width: 1000px;
@@ -386,8 +388,8 @@ section {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
-    backdrop-filter: blur(12px);
     transition: var(--transition);
+    will-change: transform;
 }
 .stat-card:hover {
     border-color: var(--accent-primary);
@@ -439,6 +441,8 @@ section {
     transition: var(--transition);
     transform-style: preserve-3d;
     perspective: 1000px;
+    will-change: transform;
+    contain: layout style;
 }
 .research-card:hover {
     border-color: var(--accent-primary);
@@ -499,7 +503,7 @@ section {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    backdrop-filter: blur(12px);
+    contain: layout style;
 }
 .playground-box h3 {
     font-family: var(--font-display);
@@ -670,6 +674,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     font-size: 0.85rem;
     color: var(--text-muted);
     padding: 0 30px;
+    will-change: transform;
 }
 .ticker-content span {
     display: inline-flex;
